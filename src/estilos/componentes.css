@@ -121,18 +121,32 @@
 
 /* Logotipo: de estreito e roxo a largo e vermelho */
 .logotipo {
-  display: flex;
-  align-items: baseline;
+  container-type: inline-size;
   width: 100%;
-  font: 900 min(15.4vw, 4.9rem) / 0.9 var(--letreiro);
+  font: 900 1rem / 0.9 var(--letreiro);
   letter-spacing: -0.02em;
 }
 
-.logotipo span {
-  color: color-mix(in oklab, #8b45ff calc((7 - var(--i)) / 7 * 100%), #ff2b45);
-  font-variation-settings: 'wdth' calc(64 + var(--i) * 12.2), 'wght' calc(660 + var(--i) * 34);
+.logotipo-linha {
+  display: flex;
+  align-items: baseline;
+  font-size: 16.7cqw;
+}
+
+/* Uma letra a mais: corpo menor para as duas linhas terminarem juntas */
+.logotipo-linha + .logotipo-linha {
+  font-size: 14.7cqw;
+}
+
+.logotipo-linha > span {
+  color: color-mix(in oklab, #ff2b45 calc(var(--calor) * 100%), #8b45ff);
+  font-variation-settings: 'wdth' calc(64 + var(--calor) * 85.4), 'wght' calc(660 + var(--calor) * 238);
   animation: inchar 900ms var(--salto) backwards;
   animation-delay: calc(var(--i) * 55ms);
+}
+
+.logotipo-linha > .cifrao {
+  color: #ffb63d;
 }
 
 @keyframes inchar {

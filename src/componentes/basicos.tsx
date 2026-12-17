@@ -9,13 +9,26 @@ export function Botao({ variante = 'cheio', className = '', ...resto }: PropsBot
   return <button type="button" className={`botao botao-${variante} ${className}`} {...resto} />;
 }
 
-/** Logotipo: a palavra vai esquentando e inchando, letra por letra. */
+/** Calor de cada letra, de 0 (roxa e estreita) a 1 (vermelha e larga). As linhas se encaixam ao contrário. */
+const LINHAS_DO_LOGOTIPO = [
+  { texto: 'ESQUENTA', calor: (p: number) => p },
+  { texto: 'MA$$ONICO', calor: (p: number) => 1 - p },
+];
+
 export function Logotipo() {
   return (
-    <h1 className="logotipo" aria-label="Esquenta">
-      {[...'ESQUENTA'].map((letra, i) => (
-        <span key={i} aria-hidden="true" style={{ '--i': i } as CSSProperties}>
-          {letra}
+    <h1 className="logotipo" aria-label="Esquenta Ma$$onico">
+      {LINHAS_DO_LOGOTIPO.map(({ texto, calor }) => (
+        <span key={texto} className="logotipo-linha" aria-hidden="true">
+          {[...texto].map((letra, i) => (
+            <span
+              key={i}
+              className={letra === '$' ? 'cifrao' : undefined}
+              style={{ '--i': i, '--calor': calor(i / (texto.length - 1)) } as CSSProperties}
+            >
+              {letra}
+            </span>
+          ))}
         </span>
       ))}
     </h1>

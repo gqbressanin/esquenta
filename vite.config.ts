@@ -30,8 +30,8 @@ export default defineConfig(({ command, isPreview }) => ({
       includeAssets: ['icones/*'],
       workbox: { globPatterns: ['**/*.{js,css,html,svg,png,woff2}'], globIgnores: ['404.html'] },
       manifest: {
-        name: 'Esquenta',
-        short_name: 'Esquenta',
+        name: 'Esquenta Ma$$onico',
+        short_name: 'Ma$$onico',
         description: 'Jogo de cartas social para maiores de 18 anos.',
         lang: 'pt-BR',
         display: 'standalone',

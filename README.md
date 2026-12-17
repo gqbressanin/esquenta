@@ -1,4 +1,4 @@
-# Esquenta
+# Esquenta Ma$$onico
 
 Jogo de cartas social para maiores de 18 anos. O celular é o baralho: alguém puxa uma carta, lê em voz alta, a roda aponta para quem combina com ela e o celular passa para a próxima pessoa. Sem nomes, sem placar, sem cadastro.
 
