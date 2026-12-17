@@ -11,7 +11,7 @@ import proibidao from './proibidao.json';
 import semLimites from './sem-limites.json';
 import semVergonha from './sem-vergonha.json';
 
-/** Para criar uma expansão: novo arquivo .json nesta pasta + uma linha aqui. */
+/** Biblioteca completa, na ordem das categorias. */
 export const CARTAS = [
   ...jogos,
   ...caos,

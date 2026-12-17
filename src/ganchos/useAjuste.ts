@@ -12,7 +12,7 @@ function aoRedimensionar(el: HTMLElement, ajustar: () => void) {
   };
 }
 
-/** Maior corpo de letra em que o texto cabe na caixa. Aplicar no contêiner; o texto é o 1º filho. */
+/** Maior corpo de letra em que o texto cabe na caixa. O texto é o primeiro filho da caixa. */
 export function useTextoNaCaixa<T extends HTMLElement>(texto: string, maximo: number, minimo = 15) {
   const ref = useRef<T>(null);
   useLayoutEffect(() => {
