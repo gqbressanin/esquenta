@@ -1,24 +1,26 @@
 import { useState } from 'react';
-import { Botao, Logotipo } from '../componentes/basicos';
+import { Botao } from '../componentes/basicos';
+import { FundoDeFotos } from '../componentes/FundoDeFotos';
 
-export function PortaDeEntrada({ aoEntrar }: { aoEntrar: () => void }) {
+interface Props {
+  /** Quem já confirmou a idade neste aparelho só precisa entrar. */
+  idadeConfirmada: boolean;
+  aoEntrar: () => void;
+}
+
+export function PortaDeEntrada({ idadeConfirmada, aoEntrar }: Props) {
   const [barrado, setBarrado] = useState(false);
   return (
     <main className="tela porta">
-      <Logotipo />
-      <div className="porta-texto">
-        <h2>{barrado ? 'Então a festa fica para depois.' : 'Só entra quem já fez 18.'}</h2>
-        <p>
-          {barrado
-            ? 'O Esquenta Ma$$onico é exclusivo para maiores de idade. Volta quando chegar a hora.'
-            : 'Aqui tem sexo, palavrão, traição e amizade em risco. Tudo em tom de piada, entre adultos que toparam jogar. Se uma carta passar do ponto para alguém, pulem.'}
-        </p>
-      </div>
+      <FundoDeFotos />
+      <h1 className="porta-titulo">{barrado ? 'Volta quando fizer 18' : 'Bem-vindo'}</h1>
       <div className="acoes">
         {barrado ? (
           <Botao variante="vazado" onClick={() => setBarrado(false)}>
             Toquei errado
           </Botao>
+        ) : idadeConfirmada ? (
+          <Botao onClick={aoEntrar}>Entrar</Botao>
         ) : (
           <>
             <Botao onClick={aoEntrar}>Tenho 18 ou mais</Botao>

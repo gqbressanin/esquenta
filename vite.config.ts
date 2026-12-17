@@ -28,7 +28,7 @@ export default defineConfig(({ command, isPreview }) => ({
     VitePWA({
       registerType: 'autoUpdate',
       includeAssets: ['icones/*'],
-      workbox: { globPatterns: ['**/*.{js,css,html,svg,png,woff2}'], globIgnores: ['404.html'] },
+      workbox: { globPatterns: ['**/*.{js,css,html,svg,png,webp,woff2}'], globIgnores: ['404.html'] },
       manifest: {
         name: 'Esquenta Ma$$onico',
         short_name: 'Ma$$onico',

@@ -53,6 +53,23 @@ export const armazenamento = {
     ler: () => ler('maior18', false, ehBooleano),
     gravar: (v: boolean) => gravar('maior18', v),
   },
+  /** A abertura aparece uma vez por visita: recarregar no meio do jogo não volta para ela. */
+  entrada: {
+    ler: () => {
+      try {
+        return sessionStorage.getItem(PREFIXO + 'entrou') === 'true' && armazenamento.maiorDeIdade.ler();
+      } catch {
+        return false;
+      }
+    },
+    gravar: () => {
+      try {
+        sessionStorage.setItem(PREFIXO + 'entrou', 'true');
+      } catch {
+        // Sem armazenamento, a abertura só volta a aparecer ao recarregar.
+      }
+    },
+  },
   som: {
     ler: () => ler('som', true, ehBooleano),
     gravar: (v: boolean) => gravar('som', v),

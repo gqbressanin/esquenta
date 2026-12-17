@@ -1,25 +1,87 @@
 /* Porta de entrada e início */
-.porta .logotipo,
 .inicio .logotipo {
   margin-top: clamp(16px, 5dvh, 56px);
 }
 
-.porta-texto {
-  display: grid;
-  gap: 14px;
-  margin-block: auto;
-  padding-block: 32px;
-}
-
-.porta-texto h2 {
-  font: 800 clamp(2.2rem, 11vw, 3.1rem) / 0.98 var(--letreiro);
-  font-stretch: 80%;
+.porta-titulo {
+  margin-top: auto;
+  font: 900 clamp(2rem, 14.2vw, 4.6rem) / 0.98 var(--letreiro);
+  font-stretch: 100%;
+  letter-spacing: -0.02em;
+  text-align: center;
   text-wrap: balance;
+  text-shadow: 0 2px 28px rgb(7 4 12 / 0.75);
 }
 
-.porta-texto p {
-  color: #d6cbe3;
-  max-width: 38ch;
+.porta .acoes {
+  margin-top: 8px;
+}
+
+/* Fotos do grupo atrás da entrada */
+.fotos {
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  overflow: hidden;
+  container-type: inline-size;
+  background: var(--noite);
+}
+
+.fotos::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  background: linear-gradient(rgb(7 4 12 / 0.35), transparent 30%, transparent 45%, rgb(7 4 12 / 0.85));
+}
+
+.foto {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: var(--foco) 50%;
+  opacity: 0;
+}
+
+.foto-larga {
+  width: auto;
+  min-width: 100%;
+  max-width: none;
+}
+
+.foto-atual {
+  z-index: 2;
+  opacity: 0.5;
+  transition: opacity 1400ms ease;
+}
+
+.foto-anterior {
+  z-index: 1;
+  transition: opacity 1400ms ease;
+}
+
+.foto-atual,
+.foto-anterior {
+  animation: aproximar 6.4s linear forwards;
+}
+
+.foto-larga.foto-atual,
+.foto-larga.foto-anterior {
+  animation: deslizar 9.4s ease-in-out forwards;
+}
+
+@keyframes aproximar {
+  to {
+    transform: scale(1.09);
+  }
+}
+
+@keyframes deslizar {
+  to {
+    transform: translateX(calc(100cqw - 100%));
+  }
 }
 
 .inicio-lema {

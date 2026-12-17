@@ -14,7 +14,7 @@ const redutor = (estado: EstadoMesa | null, acao: AcaoApp): EstadoMesa | null =>
   acao.tipo === 'abrir' ? acao.mesa : estado && reduzirMesa(estado, acao);
 
 export function App() {
-  const [liberado, setLiberado] = useState(armazenamento.maiorDeIdade.ler);
+  const [entrou, setEntrou] = useState(armazenamento.entrada.ler);
   const [config, setConfig] = useState(armazenamento.config.ler);
   const [mesa, despachar] = useReducer(redutor, null, armazenamento.mesa.ler);
   const rota = useRota();
@@ -40,12 +40,14 @@ export function App() {
   const embaralhar = (c: Configuracao) =>
     despachar({ tipo: 'abrir', mesa: abrirBaralho(c, armazenamento.vistas.ler()) });
 
-  if (!liberado)
+  if (!entrou)
     return (
       <PortaDeEntrada
+        idadeConfirmada={armazenamento.maiorDeIdade.ler()}
         aoEntrar={() => {
           armazenamento.maiorDeIdade.gravar(true);
-          setLiberado(true);
+          armazenamento.entrada.gravar();
+          setEntrou(true);
         }}
       />
     );
