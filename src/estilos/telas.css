@@ -1,0 +1,377 @@
+/* Porta de entrada e início */
+.porta .logotipo,
+.inicio .logotipo {
+  margin-top: clamp(16px, 5dvh, 56px);
+}
+
+.porta-texto {
+  display: grid;
+  gap: 14px;
+  margin-block: auto;
+  padding-block: 32px;
+}
+
+.porta-texto h2 {
+  font: 800 clamp(2.2rem, 11vw, 3.1rem) / 0.98 var(--letreiro);
+  font-stretch: 80%;
+  text-wrap: balance;
+}
+
+.porta-texto p {
+  color: #d6cbe3;
+  max-width: 38ch;
+}
+
+.inicio-lema {
+  margin-top: 14px;
+  max-width: 26ch;
+  font-size: 1.2rem;
+  line-height: 1.3;
+}
+
+.inicio {
+  overflow: hidden;
+}
+
+.leque,
+.monte {
+  flex: 1;
+  position: relative;
+  width: 100%;
+  min-height: 270px;
+  margin-top: 10px;
+}
+
+/* A medida sai de uma caixa absoluta: altura vinda de flex não serve de base para cqh. */
+.mesa {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  container-type: size;
+}
+
+.leque .carta {
+  --raio: 20px;
+  grid-area: 1 / 1;
+  width: min(62cqw, 92cqh * 5 / 7);
+  box-shadow: 0 0 0 1px rgb(0 0 0 / 0.35), 0 14px 30px rgb(0 0 0 / 0.5);
+  animation: abrir 800ms 350ms var(--salto) backwards;
+}
+
+.leque .carta:nth-child(1) {
+  transform: translateX(-27%) rotate(-15deg);
+}
+
+.leque .carta:nth-child(2) {
+  transform: translateX(27%) rotate(13deg);
+}
+
+.leque .carta:nth-child(3) {
+  transform: rotate(-2deg);
+}
+
+.leque .frente {
+  padding: 18px 17px 16px;
+}
+
+.leque .canto > svg {
+  width: 24px;
+  height: 24px;
+}
+
+.leque .carta-categoria {
+  font-size: 0.9rem;
+}
+
+@keyframes abrir {
+  from {
+    transform: translateY(30%) rotate(0);
+    opacity: 0;
+  }
+}
+
+@keyframes carimbar {
+  from {
+    transform: scale(0.6);
+    opacity: 0;
+  }
+}
+
+/* Baralho */
+.baralho {
+  gap: 0;
+}
+
+.baralho fieldset + fieldset {
+  margin-top: 40px;
+}
+
+.baralho::before {
+  transition: filter 500ms;
+}
+
+.baralho[data-nivel='3']::before {
+  filter: hue-rotate(45deg) saturate(1.2);
+}
+
+.baralho[data-nivel='4']::before {
+  filter: hue-rotate(85deg) saturate(1.6) brightness(1.3);
+}
+
+.niveis {
+  margin-top: 16px;
+}
+
+.niveis label {
+  display: block;
+  padding: 11px 0 11px 18px;
+  border-left: 6px solid var(--veludo);
+  cursor: pointer;
+  transition: border-color 200ms;
+}
+
+.niveis input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.niveis strong,
+.niveis span {
+  display: block;
+}
+
+.niveis strong {
+  color: #8d7ba3;
+  font-family: var(--letreiro);
+  font-size: clamp(1.7rem, 8.6vw, 2.4rem);
+  line-height: 1;
+  white-space: nowrap;
+  transition: color 200ms;
+}
+
+.niveis span {
+  margin-top: 4px;
+  color: var(--fumaca);
+}
+
+.niveis label:has(:checked) {
+  border-color: var(--nivel);
+}
+
+.niveis label:has(:checked) strong {
+  color: var(--nivel);
+}
+
+.niveis label:has(:checked) span {
+  color: #fff;
+}
+
+.niveis label:has(:focus-visible) {
+  outline: 3px solid #fff;
+  outline-offset: 2px;
+}
+
+.niveis label:nth-child(1) {
+  --nivel: #b48aff;
+}
+
+.niveis label:nth-child(2) {
+  --nivel: #dc6cf0;
+}
+
+.niveis label:nth-child(3) {
+  --nivel: #ff5f93;
+}
+
+.niveis label:nth-child(4) {
+  --nivel: #ff4056;
+}
+
+.categorias {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin: 16px 0 6px;
+}
+
+.categoria {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-height: 148px;
+  padding: 14px;
+  border-radius: 18px;
+  background: var(--papel);
+  color: var(--tinta);
+  text-align: left;
+  transition: transform 140ms, background 180ms, color 180ms;
+}
+
+/* Jogos abrem a lista ocupando a linha inteira: as outras oito formam pares */
+.categoria.frente-jogos {
+  grid-column: 1 / -1;
+  min-height: 116px;
+}
+
+.categoria:active {
+  transform: scale(0.96);
+}
+
+.categoria svg {
+  width: 30px;
+  height: 30px;
+  margin-bottom: auto;
+}
+
+.categoria strong {
+  margin-top: 12px;
+  font: 800 1.12rem/1.02 var(--letreiro);
+  font-stretch: 78%;
+}
+
+.categoria small {
+  margin-top: 5px;
+  font-size: 0.88rem;
+  line-height: 1.2;
+}
+
+/* Carta marcada ganha um "entra" no canto; fora do baralho, vira de costas */
+.categoria::after {
+  content: 'Dentro';
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  font-weight: 700;
+  font-size: 0.88rem;
+}
+
+.categoria[aria-pressed='false'] {
+  --corte: var(--cortina) !important;
+  background: var(--cortina);
+  color: #a393b6;
+}
+
+.categoria[aria-pressed='false']::after {
+  content: 'Fora';
+  font-weight: 500;
+}
+
+.categoria.frente-sem-limites[aria-pressed='true'] {
+  background: linear-gradient(150deg, #32106b, #12060f 45%, #8c0f2a);
+}
+
+/* Mesa: o celular é o baralho */
+.jogo {
+  height: 100dvh;
+  min-height: 540px;
+  overflow-x: clip;
+}
+
+.jogo .cabecalho {
+  gap: 14px;
+}
+
+.surpresa {
+  padding: 14px 16px 16px;
+  border-radius: 16px;
+  background: #b50f2c;
+  animation: carimbar 420ms 200ms var(--salto) backwards;
+}
+
+.surpresa h2 {
+  font: 800 1.25rem/1.1 var(--letreiro);
+  font-stretch: 82%;
+  margin-bottom: 5px;
+}
+
+.regra {
+  margin-top: 14px;
+  color: #ffb3bd;
+  font-weight: 600;
+  line-height: 1.3;
+  text-align: center;
+  text-wrap: balance;
+}
+
+.monte {
+  min-height: 180px;
+  margin-top: 18px;
+  padding: 0;
+}
+
+.monte .carta {
+  --raio: 24px;
+  grid-area: 1 / 1;
+  width: min(90cqw, 94cqh * 5 / 7);
+  box-shadow: 0 0 0 1px rgb(0 0 0 / 0.4), 0 10px 24px rgb(0 0 0 / 0.45);
+  transition: transform 200ms var(--salto);
+}
+
+.monte .carta:nth-child(1) {
+  transform: translate(-9px, 7px) rotate(-5deg);
+}
+
+.monte .carta:nth-child(2) {
+  transform: translate(7px, 3px) rotate(3deg);
+}
+
+.monte:active .carta:nth-child(3) {
+  transform: translateY(-14px) rotate(-2deg);
+}
+
+.na-mao {
+  flex: 1;
+  display: flex;
+  min-height: 260px;
+  touch-action: pan-y;
+  cursor: grab;
+  user-select: none;
+  -webkit-user-select: none;
+  transform: translateX(var(--dx)) rotate(var(--giro));
+  transform-origin: 50% 120%;
+  transition: transform 230ms ease-in;
+}
+
+.na-mao.arrastando {
+  cursor: grabbing;
+  transition: none;
+}
+
+.fim {
+  display: grid;
+  gap: 18px;
+  margin-block: auto;
+}
+
+.fim p {
+  color: #d6cbe3;
+  font-size: 1.15rem;
+}
+
+/* Telas baixas: a carta encolhe antes de o botão sumir */
+@media (max-height: 640px) {
+  .jogo .cabecalho {
+    margin-bottom: 8px;
+  }
+
+  .jogo .acoes {
+    gap: 8px;
+    padding-top: 12px;
+  }
+
+  /* Aqui vale mais a letra grande do que a proporção de baralho */
+  .virando {
+    width: 100cqw;
+    height: min(100cqh, 140cqw);
+    aspect-ratio: auto;
+  }
+
+  .virando > .carta {
+    width: 100%;
+    height: 100%;
+    aspect-ratio: auto;
+  }
+}

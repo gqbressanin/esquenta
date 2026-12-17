@@ -1,0 +1,139 @@
+:root {
+  --noite: #07040c;
+  --cortina: #170d22;
+  --veludo: #26163a;
+  --roxo: #7b2dff;
+  --vermelho: #ff2b45;
+  --brasa: #9c0f2c;
+  --branco: #fff;
+  --fumaca: #b3a5c4;
+  --corte: var(--noite);
+
+  --letreiro: 'Anybody Variable', 'Arial Black', sans-serif;
+  --conversa: 'Familjen Grotesk Variable', system-ui, sans-serif;
+  --margem: 22px;
+  --salto: cubic-bezier(0.2, 1.4, 0.4, 1);
+  --freio: cubic-bezier(0.16, 1, 0.3, 1);
+
+  color-scheme: dark;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+* {
+  margin: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html {
+  background: var(--noite);
+  -webkit-text-size-adjust: 100%;
+  overscroll-behavior: none;
+}
+
+body {
+  min-height: 100dvh;
+  color: var(--branco);
+  font: 450 1.0625rem/1.45 var(--conversa);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+button,
+input {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  border: 0;
+  background: none;
+  cursor: pointer;
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+fieldset {
+  border: 0;
+  padding: 0;
+  min-width: 0;
+}
+
+ul,
+ol {
+  list-style: none;
+  padding: 0;
+}
+
+svg {
+  display: block;
+}
+
+:focus-visible {
+  outline: 3px solid var(--branco);
+  outline-offset: 3px;
+}
+
+.oculto {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.tela {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 500px;
+  min-height: 100dvh;
+  margin: 0 auto;
+  padding: max(14px, env(safe-area-inset-top)) max(var(--margem), env(safe-area-inset-right))
+    max(20px, env(safe-area-inset-bottom)) max(var(--margem), env(safe-area-inset-left));
+}
+
+/* Calor que sobe do rodapé: a luz da festa. */
+.tela::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background: radial-gradient(120% 55% at 50% 112%, #4a14a6 0%, #24094f 38%, transparent 72%);
+  pointer-events: none;
+}
+
+.titulo {
+  padding: 0;
+  font: 800 clamp(2rem, 10vw, 2.75rem) / 1 var(--letreiro);
+  font-stretch: 82%;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+
+.titulo-menor {
+  font-size: 1.6rem;
+}
+
+.titulo-enorme {
+  font-size: clamp(3rem, 17vw, 5rem);
+  font-stretch: 100%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0s !important;
+    transition: none !important;
+  }
+}

@@ -1,0 +1,14 @@
+[
+  {"id": "dupla-001", "categoria": "caos", "nivel": 1, "especial": true, "texto": "Quem perderia o passaporte no primeiro dia da viagem?", "continuacao": "E quem largaria essa pessoa no aeroporto e mandaria foto da praia?"},
+  {"id": "dupla-002", "categoria": "caos", "nivel": 3, "especial": true, "texto": "Quem acordaria numa cidade desconhecida sem lembrar como chegou lá?", "continuacao": "E quem estaria dormindo ao lado dessa pessoa, com uma explicação ainda pior?"},
+  {"id": "dupla-003", "categoria": "sem-vergonha", "nivel": 2, "especial": true, "texto": "Quem dançaria em cima da mesa num casamento em que mal conhece os noivos?", "continuacao": "E quem filmaria essa pessoa em vez de impedir?"},
+  {"id": "dupla-004", "categoria": "amor", "nivel": 2, "especial": true, "texto": "Quem voltaria com o ex depois de jurar neste grupo que nunca mais?", "continuacao": "E quem ajudaria essa pessoa a escrever a mensagem da recaída?"},
+  {"id": "dupla-005", "categoria": "amor", "nivel": 4, "especial": true, "texto": "Quem teria um caso por anos sem deixar uma única pista?", "continuacao": "E quem seria o álibi oficial dessa pessoa?"},
+  {"id": "dupla-006", "categoria": "proibidao", "nivel": 3, "especial": true, "texto": "Quem tem a fantasia sexual que ninguém aqui está preparado para ouvir?", "continuacao": "E quem ouviria a fantasia dessa pessoa pedindo detalhes demais?"},
+  {"id": "dupla-007", "categoria": "proibidao", "nivel": 4, "especial": true, "texto": "Quem organizaria um sexo a três com mais profissionalismo do que trabalha?", "continuacao": "E quem essa pessoa chamaria primeiro?"},
+  {"id": "dupla-008", "categoria": "humilhacao", "nivel": 1, "especial": true, "texto": "Quem choraria em rede nacional por causa de uma torta que desandou?", "continuacao": "E quem daria entrevista dizendo que sempre soube que essa pessoa era assim?"},
+  {"id": "dupla-009", "categoria": "interesseiros", "nivel": 2, "especial": true, "texto": "Quem casaria por dinheiro e assumiria isso nos votos?", "continuacao": "E quem faria o brinde do casamento dessa pessoa já pedindo um empréstimo?"},
+  {"id": "dupla-010", "categoria": "personalidade", "nivel": 3, "especial": true, "texto": "Quem conta as mentiras mais bem construídas deste grupo?", "continuacao": "E quem é a vítima preferida dessa pessoa, porque acredita em tudo?"},
+  {"id": "dupla-011", "categoria": "sem-limites", "nivel": 3, "especial": true, "texto": "Quem faria um ex chorar, perder o sono e ainda pedir desculpa?", "continuacao": "E quem seria a próxima vítima dessa pessoa se desse bobeira hoje?"},
+  {"id": "dupla-012", "categoria": "sem-limites", "nivel": 4, "especial": true, "texto": "Quem cometeria o crime perfeito e estragaria tudo contando vantagem?", "continuacao": "E quem entregaria essa pessoa por uma redução de pena e um lanche?"}
+]
