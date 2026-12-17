@@ -9,7 +9,7 @@ export function Botao({ variante = 'cheio', className = '', ...resto }: PropsBot
   return <button type="button" className={`botao botao-${variante} ${className}`} {...resto} />;
 }
 
-/** Calor de cada letra, de 0 (roxa e estreita) a 1 (vermelha e larga). As linhas se encaixam ao contrário. */
+/** Calor de cada letra, de 0 (roxa e estreita) a 1 (vermelha e larga). A segunda linha faz o caminho inverso. */
 const LINHAS_DO_LOGOTIPO = [
   { texto: 'ESQUENTA', calor: (p: number) => p },
   { texto: 'MA$$ONICO', calor: (p: number) => 1 - p },
@@ -23,7 +23,6 @@ export function Logotipo() {
           {[...texto].map((letra, i) => (
             <span
               key={i}
-              className={letra === '$' ? 'cifrao' : undefined}
               style={{ '--i': i, '--calor': calor(i / (texto.length - 1)) } as CSSProperties}
             >
               {letra}

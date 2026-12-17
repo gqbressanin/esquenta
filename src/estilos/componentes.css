@@ -133,9 +133,12 @@
   font-size: 16.7cqw;
 }
 
-/* Uma letra a mais: corpo menor para as duas linhas terminarem juntas */
+/* Segunda linha menor e inclinada, como assinatura. A fonte não tem itálico próprio. */
 .logotipo-linha + .logotipo-linha {
-  font-size: 14.7cqw;
+  margin-top: 0.08em;
+  font-size: 12cqw;
+  transform: skewX(-11deg);
+  transform-origin: 0 100%;
 }
 
 .logotipo-linha > span {
@@ -143,10 +146,6 @@
   font-variation-settings: 'wdth' calc(64 + var(--calor) * 85.4), 'wght' calc(660 + var(--calor) * 238);
   animation: inchar 900ms var(--salto) backwards;
   animation-delay: calc(var(--i) * 55ms);
-}
-
-.logotipo-linha > .cifrao {
-  color: #ffb63d;
 }
 
 @keyframes inchar {
